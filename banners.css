@@ -1,7 +1,8 @@
 /*
 MIT License
 
-Copyright (c) 2024 HandaArchitect
+Copyright (c) 2024 HandaArchitect (Original Author)
+Copyright (c) 2026 Impasse52 (Modifications)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,18 +21,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-=============================================================================
-
-Obsidian Banner Snippet
-https://github.com/HandaArchitect/obsidian-banner-snippet
-
-Message:
-Please always add the banner image and banner icon to the top of the content as Obsidian may remove the loaded content if the images are far too down the note.
-
-v1.3.2
-- Fixed banner-icon not positioning correctly when banner adjusts height for smaller screen size.
-- Minor code changes to prevent banner from disappearing.
 */
 
 /* === Banners === */
@@ -82,10 +71,11 @@ body:has(*.banner) {
 
 /* --- Banner Image --- */
 
-/* Fixes text selection issue. */
+/* Fixes text selection issue and removes intermediate banner positioning containers. */
 .banner.is-live-preview .image-embed:has(img[alt="banner"]),
+.banner.is-live-preview .image-wrapper:has(img[alt="banner"]),
 .banner.markdown-preview-view span[alt="banner"] {
-  display: contents;
+  display: contents !important;
 }
 
 /* Fixes banner image and banner-icon not positioning to the top in certain themes. */
