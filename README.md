@@ -1,5 +1,4 @@
-> **This project has now been discontinued**. The CSS is still available and can be easily adjusted assuming you know the basics of CSS.
-> Feel free to make a fork of this project.
+This project is a fork of obsidian-banner-snippet by HandaArchitect. The CSS source was imported from upstream release v1.3.2 and is now maintained directly in this repository.
 
 # Obsidian Banner Snippet
 
