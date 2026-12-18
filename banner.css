@@ -59,7 +59,7 @@ body:has(*.banner) {
 /* --- Margin above inline title and frontmatter --- */
 
 /* Markdown Preview View */
-.view-content > .banner.banner.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer:has(div[alt="banner"] img[alt="banner"]),
+.view-content > .banner.banner.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer:has(div[alt~="banner"] img[alt~="banner"]),
 
 /* Reading View */
 .view-content > .markdown-reading-view > .banner.markdown-preview-view > .markdown-preview-section > .markdown-preview-pusher,
@@ -72,9 +72,9 @@ body:has(*.banner) {
 /* --- Banner Image --- */
 
 /* Fixes text selection issue and removes intermediate banner positioning containers. */
-.banner.is-live-preview .image-embed:has(img[alt="banner"]),
-.banner.is-live-preview .image-wrapper:has(img[alt="banner"]),
-.banner.markdown-preview-view span[alt="banner"] {
+.banner.is-live-preview .image-embed:has(img[alt~="banner"]),
+.banner.is-live-preview .image-wrapper:has(img[alt~="banner"]),
+.banner.markdown-preview-view span[alt~="banner"] {
   display: contents !important;
 }
 
@@ -84,7 +84,7 @@ body:has(*.banner) {
   > .markdown-reading-view
   > .markdown-preview-view
   > .markdown-preview-section
-  > div:has(p > span[alt="banner"] > img[alt="banner"]),
+  > div:has(p > span[alt~="banner"] > img[alt~="banner"]),
 .view-content
   > .markdown-reading-view
   > .markdown-preview-view
@@ -100,9 +100,9 @@ body:has(*.banner) {
 
 /* Positions banner image fix to the top. */
 /* Markdown Preview View */
-.banner.is-live-preview .image-embed img[alt="banner"],
+.banner.is-live-preview .image-embed img[alt~="banner"],
 /* Reading View */
-.markdown-reading-view .banner.markdown-preview-view img[alt="banner"] {
+.markdown-reading-view .banner.markdown-preview-view img[alt~="banner"] {
   box-shadow: none;
   position: absolute;
   top: 0;
@@ -111,13 +111,13 @@ body:has(*.banner) {
   max-width: 100% !important; /* Fix for certain themes that limit max-width */
   width: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: var(--banner-x, 50%) var(--banner-y, 50%);
 }
 
 /* --- Banner Fade --- */
 
-.banner.banner-fade.markdown-preview-view img[alt="banner"]:first-child,
-.banner.banner-fade.is-live-preview img[alt="banner"]:first-child {
+.banner.banner-fade.markdown-preview-view img[alt~="banner"]:first-child,
+.banner.banner-fade.is-live-preview img[alt~="banner"]:first-child {
   -webkit-mask-image: var(--banner-gradient-mask-webkit) !important;
   mask-image: var(--banner-gradient-mask) !important;
 }
@@ -307,9 +307,9 @@ body:has(*.banner) {
 @media screen and (max-width: 800px) {
   /* Positions banner image fix to the top. */
   /* Markdown Preview View */
-  .banner.is-live-preview .image-embed img[alt="banner"],
+  .banner.is-live-preview .image-embed img[alt~="banner"],
     /* Reading View */
-    .markdown-reading-view .banner.markdown-preview-view img[alt="banner"] {
+    .markdown-reading-view .banner.markdown-preview-view img[alt~="banner"] {
     height: calc(var(--banner-height) * 0.8);
   }
 
@@ -339,15 +339,15 @@ body:has(*.banner) {
     );
   }
 
-  /* .banner.is-live-preview .image-embed img[alt="banner"],
-	.banner.markdown-preview-view img[alt="banner"] {
+  /* .banner.is-live-preview .image-embed img[alt~="banner"],
+	.banner.markdown-preview-view img[alt~="banner"] {
 		height: calc(var(--banner-height) * 0.8);
 	} */
 
   /* --- Margin above inline title and frontmatter --- */
 
   /* Markdown Preview View */
-  .view-content > .banner.banner.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer:has(div[alt="banner"] img[alt="banner"]),
+  .view-content > .banner.banner.is-live-preview > .cm-editor > .cm-scroller > .cm-sizer:has(div[alt~="banner"] img[alt~="banner"]),
 
     /* Reading View */
     .view-content > .markdown-reading-view > .banner.markdown-preview-view > .markdown-preview-section > .markdown-preview-pusher {
@@ -371,409 +371,313 @@ Removed settings.
 
 /* --- Banner Position Y --- */
 
-.banner.is-live-preview.banner-y0 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y0 img[alt="banner"] {
-  object-position: 50% 0 !important;
-}
-.banner.is-live-preview.banner-y1 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y1 img[alt="banner"] {
-  object-position: 50% 1% !important;
-}
-.banner.is-live-preview.banner-y2 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y2 img[alt="banner"] {
-  object-position: 50% 2% !important;
-}
-.banner.is-live-preview.banner-y3 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y3 img[alt="banner"] {
-  object-position: 50% 3% !important;
-}
-.banner.is-live-preview.banner-y4 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y4 img[alt="banner"] {
-  object-position: 50% 4% !important;
-}
-.banner.is-live-preview.banner-y5 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y5 img[alt="banner"] {
-  object-position: 50% 5% !important;
-}
-.banner.is-live-preview.banner-y6 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y6 img[alt="banner"] {
-  object-position: 50% 6% !important;
-}
-.banner.is-live-preview.banner-y7 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y7 img[alt="banner"] {
-  object-position: 50% 7% !important;
-}
-.banner.is-live-preview.banner-y8 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y8 img[alt="banner"] {
-  object-position: 50% 8% !important;
-}
-.banner.is-live-preview.banner-y9 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y9 img[alt="banner"] {
-  object-position: 50% 9% !important;
-}
-.banner.is-live-preview.banner-y10 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y10 img[alt="banner"] {
-  object-position: 50% 10% !important;
-}
-.banner.is-live-preview.banner-y11 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y11 img[alt="banner"] {
-  object-position: 50% 11% !important;
-}
-.banner.is-live-preview.banner-y12 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y12 img[alt="banner"] {
-  object-position: 50% 12% !important;
-}
-.banner.is-live-preview.banner-y13 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y13 img[alt="banner"] {
-  object-position: 50% 13% !important;
-}
-.banner.is-live-preview.banner-y14 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y14 img[alt="banner"] {
-  object-position: 50% 14% !important;
-}
-.banner.is-live-preview.banner-y15 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y15 img[alt="banner"] {
-  object-position: 50% 15% !important;
-}
-.banner.is-live-preview.banner-y16 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y16 img[alt="banner"] {
-  object-position: 50% 16% !important;
-}
-.banner.is-live-preview.banner-y17 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y17 img[alt="banner"] {
-  object-position: 50% 17% !important;
-}
-.banner.is-live-preview.banner-y18 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y18 img[alt="banner"] {
-  object-position: 50% 18% !important;
-}
-.banner.is-live-preview.banner-y19 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y19 img[alt="banner"] {
-  object-position: 50% 19% !important;
-}
-.banner.is-live-preview.banner-y20 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y20 img[alt="banner"] {
-  object-position: 50% 20% !important;
-}
-.banner.is-live-preview.banner-y21 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y21 img[alt="banner"] {
-  object-position: 50% 21% !important;
-}
-.banner.is-live-preview.banner-y22 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y22 img[alt="banner"] {
-  object-position: 50% 22% !important;
-}
-.banner.is-live-preview.banner-y23 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y23 img[alt="banner"] {
-  object-position: 50% 23% !important;
-}
-.banner.is-live-preview.banner-y24 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y24 img[alt="banner"] {
-  object-position: 50% 24% !important;
-}
-.banner.is-live-preview.banner-y25 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y25 img[alt="banner"] {
-  object-position: 50% 25% !important;
-}
-.banner.is-live-preview.banner-y26 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y26 img[alt="banner"] {
-  object-position: 50% 26% !important;
-}
-.banner.is-live-preview.banner-y27 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y27 img[alt="banner"] {
-  object-position: 50% 27% !important;
-}
-.banner.is-live-preview.banner-y28 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y28 img[alt="banner"] {
-  object-position: 50% 28% !important;
-}
-.banner.is-live-preview.banner-y29 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y29 img[alt="banner"] {
-  object-position: 50% 29% !important;
-}
-.banner.is-live-preview.banner-y30 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y30 img[alt="banner"] {
-  object-position: 50% 30% !important;
-}
-.banner.is-live-preview.banner-y31 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y31 img[alt="banner"] {
-  object-position: 50% 31% !important;
-}
-.banner.is-live-preview.banner-y32 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y32 img[alt="banner"] {
-  object-position: 50% 32% !important;
-}
-.banner.is-live-preview.banner-y33 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y33 img[alt="banner"] {
-  object-position: 50% 33% !important;
-}
-.banner.is-live-preview.banner-y34 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y34 img[alt="banner"] {
-  object-position: 50% 34% !important;
-}
-.banner.is-live-preview.banner-y35 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y35 img[alt="banner"] {
-  object-position: 50% 35% !important;
-}
-.banner.is-live-preview.banner-y36 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y36 img[alt="banner"] {
-  object-position: 50% 36% !important;
-}
-.banner.is-live-preview.banner-y37 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y37 img[alt="banner"] {
-  object-position: 50% 37% !important;
-}
-.banner.is-live-preview.banner-y38 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y38 img[alt="banner"] {
-  object-position: 50% 38% !important;
-}
-.banner.is-live-preview.banner-y39 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y39 img[alt="banner"] {
-  object-position: 50% 39% !important;
-}
-.banner.is-live-preview.banner-y40 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y40 img[alt="banner"] {
-  object-position: 50% 40% !important;
-}
-.banner.is-live-preview.banner-y41 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y41 img[alt="banner"] {
-  object-position: 50% 41% !important;
-}
-.banner.is-live-preview.banner-y42 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y42 img[alt="banner"] {
-  object-position: 50% 42% !important;
-}
-.banner.is-live-preview.banner-y43 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y43 img[alt="banner"] {
-  object-position: 50% 43% !important;
-}
-.banner.is-live-preview.banner-y44 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y44 img[alt="banner"] {
-  object-position: 50% 44% !important;
-}
-.banner.is-live-preview.banner-y45 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y45 img[alt="banner"] {
-  object-position: 50% 45% !important;
-}
-.banner.is-live-preview.banner-y46 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y46 img[alt="banner"] {
-  object-position: 50% 46% !important;
-}
-.banner.is-live-preview.banner-y47 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y47 img[alt="banner"] {
-  object-position: 50% 47% !important;
-}
-.banner.is-live-preview.banner-y48 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y48 img[alt="banner"] {
-  object-position: 50% 48% !important;
-}
-.banner.is-live-preview.banner-y49 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y49 img[alt="banner"] {
-  object-position: 50% 49% !important;
-}
-.banner.is-live-preview.banner-y50 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y50 img[alt="banner"] {
-  object-position: 50% 50% !important;
-}
-.banner.is-live-preview.banner-y51 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y51 img[alt="banner"] {
-  object-position: 50% 51% !important;
-}
-.banner.is-live-preview.banner-y52 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y52 img[alt="banner"] {
-  object-position: 50% 52% !important;
-}
-.banner.is-live-preview.banner-y53 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y53 img[alt="banner"] {
-  object-position: 50% 53% !important;
-}
-.banner.is-live-preview.banner-y54 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y54 img[alt="banner"] {
-  object-position: 50% 54% !important;
-}
-.banner.is-live-preview.banner-y55 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y55 img[alt="banner"] {
-  object-position: 50% 55% !important;
-}
-.banner.is-live-preview.banner-y56 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y56 img[alt="banner"] {
-  object-position: 50% 56% !important;
-}
-.banner.is-live-preview.banner-y57 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y57 img[alt="banner"] {
-  object-position: 50% 57% !important;
-}
-.banner.is-live-preview.banner-y58 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y58 img[alt="banner"] {
-  object-position: 50% 58% !important;
-}
-.banner.is-live-preview.banner-y59 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y59 img[alt="banner"] {
-  object-position: 50% 59% !important;
-}
-.banner.is-live-preview.banner-y60 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y60 img[alt="banner"] {
-  object-position: 50% 60% !important;
-}
-.banner.is-live-preview.banner-y61 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y61 img[alt="banner"] {
-  object-position: 50% 61% !important;
-}
-.banner.is-live-preview.banner-y62 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y62 img[alt="banner"] {
-  object-position: 50% 62% !important;
-}
-.banner.is-live-preview.banner-y63 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y63 img[alt="banner"] {
-  object-position: 50% 63% !important;
-}
-.banner.is-live-preview.banner-y64 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y64 img[alt="banner"] {
-  object-position: 50% 64% !important;
-}
-.banner.is-live-preview.banner-y65 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y65 img[alt="banner"] {
-  object-position: 50% 65% !important;
-}
-.banner.is-live-preview.banner-y66 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y66 img[alt="banner"] {
-  object-position: 50% 66% !important;
-}
-.banner.is-live-preview.banner-y67 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y67 img[alt="banner"] {
-  object-position: 50% 67% !important;
-}
-.banner.is-live-preview.banner-y68 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y68 img[alt="banner"] {
-  object-position: 50% 68% !important;
-}
-.banner.is-live-preview.banner-y69 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y69 img[alt="banner"] {
-  object-position: 50% 69% !important;
-}
-.banner.is-live-preview.banner-y70 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y70 img[alt="banner"] {
-  object-position: 50% 70% !important;
-}
-.banner.is-live-preview.banner-y71 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y71 img[alt="banner"] {
-  object-position: 50% 71% !important;
-}
-.banner.is-live-preview.banner-y72 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y72 img[alt="banner"] {
-  object-position: 50% 72% !important;
-}
-.banner.is-live-preview.banner-y73 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y73 img[alt="banner"] {
-  object-position: 50% 73% !important;
-}
-.banner.is-live-preview.banner-y74 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y74 img[alt="banner"] {
-  object-position: 50% 74% !important;
-}
-.banner.is-live-preview.banner-y75 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y75 img[alt="banner"] {
-  object-position: 50% 75% !important;
-}
-.banner.is-live-preview.banner-y76 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y76 img[alt="banner"] {
-  object-position: 50% 76% !important;
-}
-.banner.is-live-preview.banner-y77 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y77 img[alt="banner"] {
-  object-position: 50% 77% !important;
-}
-.banner.is-live-preview.banner-y78 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y78 img[alt="banner"] {
-  object-position: 50% 78% !important;
-}
-.banner.is-live-preview.banner-y79 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y79 img[alt="banner"] {
-  object-position: 50% 79% !important;
-}
-.banner.is-live-preview.banner-y80 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y80 img[alt="banner"] {
-  object-position: 50% 80% !important;
-}
-.banner.is-live-preview.banner-y81 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y81 img[alt="banner"] {
-  object-position: 50% 81% !important;
-}
-.banner.is-live-preview.banner-y82 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y82 img[alt="banner"] {
-  object-position: 50% 82% !important;
-}
-.banner.is-live-preview.banner-y83 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y83 img[alt="banner"] {
-  object-position: 50% 83% !important;
-}
-.banner.is-live-preview.banner-y84 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y84 img[alt="banner"] {
-  object-position: 50% 84% !important;
-}
-.banner.is-live-preview.banner-y85 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y85 img[alt="banner"] {
-  object-position: 50% 85% !important;
-}
-.banner.is-live-preview.banner-y86 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y86 img[alt="banner"] {
-  object-position: 50% 86% !important;
-}
-.banner.is-live-preview.banner-y87 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y87 img[alt="banner"] {
-  object-position: 50% 87% !important;
-}
-.banner.is-live-preview.banner-y88 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y88 img[alt="banner"] {
-  object-position: 50% 88% !important;
-}
-.banner.is-live-preview.banner-y89 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y89 img[alt="banner"] {
-  object-position: 50% 89% !important;
-}
-.banner.is-live-preview.banner-y90 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y90 img[alt="banner"] {
-  object-position: 50% 90% !important;
-}
-.banner.is-live-preview.banner-y91 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y91 img[alt="banner"] {
-  object-position: 50% 91% !important;
-}
-.banner.is-live-preview.banner-y92 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y92 img[alt="banner"] {
-  object-position: 50% 92% !important;
-}
-.banner.is-live-preview.banner-y93 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y93 img[alt="banner"] {
-  object-position: 50% 93% !important;
-}
-.banner.is-live-preview.banner-y94 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y94 img[alt="banner"] {
-  object-position: 50% 94% !important;
-}
-.banner.is-live-preview.banner-y95 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y95 img[alt="banner"] {
-  object-position: 50% 95% !important;
-}
-.banner.is-live-preview.banner-y96 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y96 img[alt="banner"] {
-  object-position: 50% 96% !important;
-}
-.banner.is-live-preview.banner-y97 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y97 img[alt="banner"] {
-  object-position: 50% 97% !important;
-}
-.banner.is-live-preview.banner-y98 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y98 img[alt="banner"] {
-  object-position: 50% 98% !important;
-}
-.banner.is-live-preview.banner-y99 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y99 img[alt="banner"] {
-  object-position: 50% 99% !important;
-}
-.banner.is-live-preview.banner-y100 .image-embed img[alt="banner"],
-.banner.markdown-preview-view.banner-y100 img[alt="banner"] {
-  object-position: 50% 100% !important;
+/* Note-level defaults; an inline y value takes precedence. */
+.banner.banner-y0 { --banner-y: 0%; }
+.banner.banner-y1 { --banner-y: 1%; }
+.banner.banner-y2 { --banner-y: 2%; }
+.banner.banner-y3 { --banner-y: 3%; }
+.banner.banner-y4 { --banner-y: 4%; }
+.banner.banner-y5 { --banner-y: 5%; }
+.banner.banner-y6 { --banner-y: 6%; }
+.banner.banner-y7 { --banner-y: 7%; }
+.banner.banner-y8 { --banner-y: 8%; }
+.banner.banner-y9 { --banner-y: 9%; }
+.banner.banner-y10 { --banner-y: 10%; }
+.banner.banner-y11 { --banner-y: 11%; }
+.banner.banner-y12 { --banner-y: 12%; }
+.banner.banner-y13 { --banner-y: 13%; }
+.banner.banner-y14 { --banner-y: 14%; }
+.banner.banner-y15 { --banner-y: 15%; }
+.banner.banner-y16 { --banner-y: 16%; }
+.banner.banner-y17 { --banner-y: 17%; }
+.banner.banner-y18 { --banner-y: 18%; }
+.banner.banner-y19 { --banner-y: 19%; }
+.banner.banner-y20 { --banner-y: 20%; }
+.banner.banner-y21 { --banner-y: 21%; }
+.banner.banner-y22 { --banner-y: 22%; }
+.banner.banner-y23 { --banner-y: 23%; }
+.banner.banner-y24 { --banner-y: 24%; }
+.banner.banner-y25 { --banner-y: 25%; }
+.banner.banner-y26 { --banner-y: 26%; }
+.banner.banner-y27 { --banner-y: 27%; }
+.banner.banner-y28 { --banner-y: 28%; }
+.banner.banner-y29 { --banner-y: 29%; }
+.banner.banner-y30 { --banner-y: 30%; }
+.banner.banner-y31 { --banner-y: 31%; }
+.banner.banner-y32 { --banner-y: 32%; }
+.banner.banner-y33 { --banner-y: 33%; }
+.banner.banner-y34 { --banner-y: 34%; }
+.banner.banner-y35 { --banner-y: 35%; }
+.banner.banner-y36 { --banner-y: 36%; }
+.banner.banner-y37 { --banner-y: 37%; }
+.banner.banner-y38 { --banner-y: 38%; }
+.banner.banner-y39 { --banner-y: 39%; }
+.banner.banner-y40 { --banner-y: 40%; }
+.banner.banner-y41 { --banner-y: 41%; }
+.banner.banner-y42 { --banner-y: 42%; }
+.banner.banner-y43 { --banner-y: 43%; }
+.banner.banner-y44 { --banner-y: 44%; }
+.banner.banner-y45 { --banner-y: 45%; }
+.banner.banner-y46 { --banner-y: 46%; }
+.banner.banner-y47 { --banner-y: 47%; }
+.banner.banner-y48 { --banner-y: 48%; }
+.banner.banner-y49 { --banner-y: 49%; }
+.banner.banner-y50 { --banner-y: 50%; }
+.banner.banner-y51 { --banner-y: 51%; }
+.banner.banner-y52 { --banner-y: 52%; }
+.banner.banner-y53 { --banner-y: 53%; }
+.banner.banner-y54 { --banner-y: 54%; }
+.banner.banner-y55 { --banner-y: 55%; }
+.banner.banner-y56 { --banner-y: 56%; }
+.banner.banner-y57 { --banner-y: 57%; }
+.banner.banner-y58 { --banner-y: 58%; }
+.banner.banner-y59 { --banner-y: 59%; }
+.banner.banner-y60 { --banner-y: 60%; }
+.banner.banner-y61 { --banner-y: 61%; }
+.banner.banner-y62 { --banner-y: 62%; }
+.banner.banner-y63 { --banner-y: 63%; }
+.banner.banner-y64 { --banner-y: 64%; }
+.banner.banner-y65 { --banner-y: 65%; }
+.banner.banner-y66 { --banner-y: 66%; }
+.banner.banner-y67 { --banner-y: 67%; }
+.banner.banner-y68 { --banner-y: 68%; }
+.banner.banner-y69 { --banner-y: 69%; }
+.banner.banner-y70 { --banner-y: 70%; }
+.banner.banner-y71 { --banner-y: 71%; }
+.banner.banner-y72 { --banner-y: 72%; }
+.banner.banner-y73 { --banner-y: 73%; }
+.banner.banner-y74 { --banner-y: 74%; }
+.banner.banner-y75 { --banner-y: 75%; }
+.banner.banner-y76 { --banner-y: 76%; }
+.banner.banner-y77 { --banner-y: 77%; }
+.banner.banner-y78 { --banner-y: 78%; }
+.banner.banner-y79 { --banner-y: 79%; }
+.banner.banner-y80 { --banner-y: 80%; }
+.banner.banner-y81 { --banner-y: 81%; }
+.banner.banner-y82 { --banner-y: 82%; }
+.banner.banner-y83 { --banner-y: 83%; }
+.banner.banner-y84 { --banner-y: 84%; }
+.banner.banner-y85 { --banner-y: 85%; }
+.banner.banner-y86 { --banner-y: 86%; }
+.banner.banner-y87 { --banner-y: 87%; }
+.banner.banner-y88 { --banner-y: 88%; }
+.banner.banner-y89 { --banner-y: 89%; }
+.banner.banner-y90 { --banner-y: 90%; }
+.banner.banner-y91 { --banner-y: 91%; }
+.banner.banner-y92 { --banner-y: 92%; }
+.banner.banner-y93 { --banner-y: 93%; }
+.banner.banner-y94 { --banner-y: 94%; }
+.banner.banner-y95 { --banner-y: 95%; }
+.banner.banner-y96 { --banner-y: 96%; }
+.banner.banner-y97 { --banner-y: 97%; }
+.banner.banner-y98 { --banner-y: 98%; }
+.banner.banner-y99 { --banner-y: 99%; }
+.banner.banner-y100 { --banner-y: 100%; }
+
+/* ![[image.gif|banner x25 y70]]: match each percentage as a separate word. */
+.banner img[alt~="banner"] {
+  &[alt~="x0"] { --banner-x: 0%; }
+  &[alt~="x1"] { --banner-x: 1%; }
+  &[alt~="x2"] { --banner-x: 2%; }
+  &[alt~="x3"] { --banner-x: 3%; }
+  &[alt~="x4"] { --banner-x: 4%; }
+  &[alt~="x5"] { --banner-x: 5%; }
+  &[alt~="x6"] { --banner-x: 6%; }
+  &[alt~="x7"] { --banner-x: 7%; }
+  &[alt~="x8"] { --banner-x: 8%; }
+  &[alt~="x9"] { --banner-x: 9%; }
+  &[alt~="x10"] { --banner-x: 10%; }
+  &[alt~="x11"] { --banner-x: 11%; }
+  &[alt~="x12"] { --banner-x: 12%; }
+  &[alt~="x13"] { --banner-x: 13%; }
+  &[alt~="x14"] { --banner-x: 14%; }
+  &[alt~="x15"] { --banner-x: 15%; }
+  &[alt~="x16"] { --banner-x: 16%; }
+  &[alt~="x17"] { --banner-x: 17%; }
+  &[alt~="x18"] { --banner-x: 18%; }
+  &[alt~="x19"] { --banner-x: 19%; }
+  &[alt~="x20"] { --banner-x: 20%; }
+  &[alt~="x21"] { --banner-x: 21%; }
+  &[alt~="x22"] { --banner-x: 22%; }
+  &[alt~="x23"] { --banner-x: 23%; }
+  &[alt~="x24"] { --banner-x: 24%; }
+  &[alt~="x25"] { --banner-x: 25%; }
+  &[alt~="x26"] { --banner-x: 26%; }
+  &[alt~="x27"] { --banner-x: 27%; }
+  &[alt~="x28"] { --banner-x: 28%; }
+  &[alt~="x29"] { --banner-x: 29%; }
+  &[alt~="x30"] { --banner-x: 30%; }
+  &[alt~="x31"] { --banner-x: 31%; }
+  &[alt~="x32"] { --banner-x: 32%; }
+  &[alt~="x33"] { --banner-x: 33%; }
+  &[alt~="x34"] { --banner-x: 34%; }
+  &[alt~="x35"] { --banner-x: 35%; }
+  &[alt~="x36"] { --banner-x: 36%; }
+  &[alt~="x37"] { --banner-x: 37%; }
+  &[alt~="x38"] { --banner-x: 38%; }
+  &[alt~="x39"] { --banner-x: 39%; }
+  &[alt~="x40"] { --banner-x: 40%; }
+  &[alt~="x41"] { --banner-x: 41%; }
+  &[alt~="x42"] { --banner-x: 42%; }
+  &[alt~="x43"] { --banner-x: 43%; }
+  &[alt~="x44"] { --banner-x: 44%; }
+  &[alt~="x45"] { --banner-x: 45%; }
+  &[alt~="x46"] { --banner-x: 46%; }
+  &[alt~="x47"] { --banner-x: 47%; }
+  &[alt~="x48"] { --banner-x: 48%; }
+  &[alt~="x49"] { --banner-x: 49%; }
+  &[alt~="x50"] { --banner-x: 50%; }
+  &[alt~="x51"] { --banner-x: 51%; }
+  &[alt~="x52"] { --banner-x: 52%; }
+  &[alt~="x53"] { --banner-x: 53%; }
+  &[alt~="x54"] { --banner-x: 54%; }
+  &[alt~="x55"] { --banner-x: 55%; }
+  &[alt~="x56"] { --banner-x: 56%; }
+  &[alt~="x57"] { --banner-x: 57%; }
+  &[alt~="x58"] { --banner-x: 58%; }
+  &[alt~="x59"] { --banner-x: 59%; }
+  &[alt~="x60"] { --banner-x: 60%; }
+  &[alt~="x61"] { --banner-x: 61%; }
+  &[alt~="x62"] { --banner-x: 62%; }
+  &[alt~="x63"] { --banner-x: 63%; }
+  &[alt~="x64"] { --banner-x: 64%; }
+  &[alt~="x65"] { --banner-x: 65%; }
+  &[alt~="x66"] { --banner-x: 66%; }
+  &[alt~="x67"] { --banner-x: 67%; }
+  &[alt~="x68"] { --banner-x: 68%; }
+  &[alt~="x69"] { --banner-x: 69%; }
+  &[alt~="x70"] { --banner-x: 70%; }
+  &[alt~="x71"] { --banner-x: 71%; }
+  &[alt~="x72"] { --banner-x: 72%; }
+  &[alt~="x73"] { --banner-x: 73%; }
+  &[alt~="x74"] { --banner-x: 74%; }
+  &[alt~="x75"] { --banner-x: 75%; }
+  &[alt~="x76"] { --banner-x: 76%; }
+  &[alt~="x77"] { --banner-x: 77%; }
+  &[alt~="x78"] { --banner-x: 78%; }
+  &[alt~="x79"] { --banner-x: 79%; }
+  &[alt~="x80"] { --banner-x: 80%; }
+  &[alt~="x81"] { --banner-x: 81%; }
+  &[alt~="x82"] { --banner-x: 82%; }
+  &[alt~="x83"] { --banner-x: 83%; }
+  &[alt~="x84"] { --banner-x: 84%; }
+  &[alt~="x85"] { --banner-x: 85%; }
+  &[alt~="x86"] { --banner-x: 86%; }
+  &[alt~="x87"] { --banner-x: 87%; }
+  &[alt~="x88"] { --banner-x: 88%; }
+  &[alt~="x89"] { --banner-x: 89%; }
+  &[alt~="x90"] { --banner-x: 90%; }
+  &[alt~="x91"] { --banner-x: 91%; }
+  &[alt~="x92"] { --banner-x: 92%; }
+  &[alt~="x93"] { --banner-x: 93%; }
+  &[alt~="x94"] { --banner-x: 94%; }
+  &[alt~="x95"] { --banner-x: 95%; }
+  &[alt~="x96"] { --banner-x: 96%; }
+  &[alt~="x97"] { --banner-x: 97%; }
+  &[alt~="x98"] { --banner-x: 98%; }
+  &[alt~="x99"] { --banner-x: 99%; }
+  &[alt~="x100"] { --banner-x: 100%; }
+  &[alt~="y0"] { --banner-y: 0%; }
+  &[alt~="y1"] { --banner-y: 1%; }
+  &[alt~="y2"] { --banner-y: 2%; }
+  &[alt~="y3"] { --banner-y: 3%; }
+  &[alt~="y4"] { --banner-y: 4%; }
+  &[alt~="y5"] { --banner-y: 5%; }
+  &[alt~="y6"] { --banner-y: 6%; }
+  &[alt~="y7"] { --banner-y: 7%; }
+  &[alt~="y8"] { --banner-y: 8%; }
+  &[alt~="y9"] { --banner-y: 9%; }
+  &[alt~="y10"] { --banner-y: 10%; }
+  &[alt~="y11"] { --banner-y: 11%; }
+  &[alt~="y12"] { --banner-y: 12%; }
+  &[alt~="y13"] { --banner-y: 13%; }
+  &[alt~="y14"] { --banner-y: 14%; }
+  &[alt~="y15"] { --banner-y: 15%; }
+  &[alt~="y16"] { --banner-y: 16%; }
+  &[alt~="y17"] { --banner-y: 17%; }
+  &[alt~="y18"] { --banner-y: 18%; }
+  &[alt~="y19"] { --banner-y: 19%; }
+  &[alt~="y20"] { --banner-y: 20%; }
+  &[alt~="y21"] { --banner-y: 21%; }
+  &[alt~="y22"] { --banner-y: 22%; }
+  &[alt~="y23"] { --banner-y: 23%; }
+  &[alt~="y24"] { --banner-y: 24%; }
+  &[alt~="y25"] { --banner-y: 25%; }
+  &[alt~="y26"] { --banner-y: 26%; }
+  &[alt~="y27"] { --banner-y: 27%; }
+  &[alt~="y28"] { --banner-y: 28%; }
+  &[alt~="y29"] { --banner-y: 29%; }
+  &[alt~="y30"] { --banner-y: 30%; }
+  &[alt~="y31"] { --banner-y: 31%; }
+  &[alt~="y32"] { --banner-y: 32%; }
+  &[alt~="y33"] { --banner-y: 33%; }
+  &[alt~="y34"] { --banner-y: 34%; }
+  &[alt~="y35"] { --banner-y: 35%; }
+  &[alt~="y36"] { --banner-y: 36%; }
+  &[alt~="y37"] { --banner-y: 37%; }
+  &[alt~="y38"] { --banner-y: 38%; }
+  &[alt~="y39"] { --banner-y: 39%; }
+  &[alt~="y40"] { --banner-y: 40%; }
+  &[alt~="y41"] { --banner-y: 41%; }
+  &[alt~="y42"] { --banner-y: 42%; }
+  &[alt~="y43"] { --banner-y: 43%; }
+  &[alt~="y44"] { --banner-y: 44%; }
+  &[alt~="y45"] { --banner-y: 45%; }
+  &[alt~="y46"] { --banner-y: 46%; }
+  &[alt~="y47"] { --banner-y: 47%; }
+  &[alt~="y48"] { --banner-y: 48%; }
+  &[alt~="y49"] { --banner-y: 49%; }
+  &[alt~="y50"] { --banner-y: 50%; }
+  &[alt~="y51"] { --banner-y: 51%; }
+  &[alt~="y52"] { --banner-y: 52%; }
+  &[alt~="y53"] { --banner-y: 53%; }
+  &[alt~="y54"] { --banner-y: 54%; }
+  &[alt~="y55"] { --banner-y: 55%; }
+  &[alt~="y56"] { --banner-y: 56%; }
+  &[alt~="y57"] { --banner-y: 57%; }
+  &[alt~="y58"] { --banner-y: 58%; }
+  &[alt~="y59"] { --banner-y: 59%; }
+  &[alt~="y60"] { --banner-y: 60%; }
+  &[alt~="y61"] { --banner-y: 61%; }
+  &[alt~="y62"] { --banner-y: 62%; }
+  &[alt~="y63"] { --banner-y: 63%; }
+  &[alt~="y64"] { --banner-y: 64%; }
+  &[alt~="y65"] { --banner-y: 65%; }
+  &[alt~="y66"] { --banner-y: 66%; }
+  &[alt~="y67"] { --banner-y: 67%; }
+  &[alt~="y68"] { --banner-y: 68%; }
+  &[alt~="y69"] { --banner-y: 69%; }
+  &[alt~="y70"] { --banner-y: 70%; }
+  &[alt~="y71"] { --banner-y: 71%; }
+  &[alt~="y72"] { --banner-y: 72%; }
+  &[alt~="y73"] { --banner-y: 73%; }
+  &[alt~="y74"] { --banner-y: 74%; }
+  &[alt~="y75"] { --banner-y: 75%; }
+  &[alt~="y76"] { --banner-y: 76%; }
+  &[alt~="y77"] { --banner-y: 77%; }
+  &[alt~="y78"] { --banner-y: 78%; }
+  &[alt~="y79"] { --banner-y: 79%; }
+  &[alt~="y80"] { --banner-y: 80%; }
+  &[alt~="y81"] { --banner-y: 81%; }
+  &[alt~="y82"] { --banner-y: 82%; }
+  &[alt~="y83"] { --banner-y: 83%; }
+  &[alt~="y84"] { --banner-y: 84%; }
+  &[alt~="y85"] { --banner-y: 85%; }
+  &[alt~="y86"] { --banner-y: 86%; }
+  &[alt~="y87"] { --banner-y: 87%; }
+  &[alt~="y88"] { --banner-y: 88%; }
+  &[alt~="y89"] { --banner-y: 89%; }
+  &[alt~="y90"] { --banner-y: 90%; }
+  &[alt~="y91"] { --banner-y: 91%; }
+  &[alt~="y92"] { --banner-y: 92%; }
+  &[alt~="y93"] { --banner-y: 93%; }
+  &[alt~="y94"] { --banner-y: 94%; }
+  &[alt~="y95"] { --banner-y: 95%; }
+  &[alt~="y96"] { --banner-y: 96%; }
+  &[alt~="y97"] { --banner-y: 97%; }
+  &[alt~="y98"] { --banner-y: 98%; }
+  &[alt~="y99"] { --banner-y: 99%; }
+  &[alt~="y100"] { --banner-y: 100%; }
 }
 
 /* @settings

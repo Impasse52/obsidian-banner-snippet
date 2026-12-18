@@ -18,6 +18,11 @@ Enter *banner* into the **cssclasses** frontmatter property.
 
 In the body, type in `![[image path/name|banner]]` like the example in the image. Adding the `|banner` alias indicates the attachment is the banner.
 
+Set the crop position directly in the alias: `![[animalcrossing_gc_train.gif|banner x25 y70]]`.
+Use whole numbers from 0 to 100. `x0` shows the left edge, `x100` the right, `y0` the top, and `y100` the bottom.
+Both axes default to 50 (center). You can specify either axis alone, such as `|banner y20`.
+An inline `y` value overrides the note's `banner-y` class. Only the axis cropped to fill the banner visibly moves.
+
 ## Banner Icon
 
 ![Banner Icon](https://github.com/HandaArchitect/obsidian-banner-snippet/blob/88a18587e1f800039b723db590bb8c30ab1eb21e/Images/banner-icon-1.png)
