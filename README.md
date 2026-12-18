@@ -8,7 +8,7 @@ You can refer to [Obsidian help](https://help.obsidian.md/Extending+Obsidian/CSS
 
 The snippet can be enabled in the **CSS snippets** setting.
 
-Download the CSS file at the [releases](https://github.com/HandaArchitect/obsidian-banner-snippet/releases) page.
+Download the CSS file directly from the repo.
 
 ## Enable the Banner
 
